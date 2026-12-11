@@ -70,3 +70,22 @@ public:
         return s.substr(start, maxLen);
     }
 };
+
+
+// class Solution {
+// public:
+//     string longestPalindrome(string s) {
+//          string t = "$" ; 
+//         for( int i=0 ; i<s.size() ; i++){
+//              t += s[i] ; 
+//              t += "$" ; 
+//         }
+//         // string t = $b$a$b$a$d$
+//         vector<int> p(t.size(),0) ; 
+//         int left=0 , right=0 ; 
+
+//         for( int i=1 ; i<t.size() ; i++){
+//            while( )
+//         }
+//     }
+// }; 
