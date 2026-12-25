@@ -1,30 +1,30 @@
-class Solution {
-public:
-    vector<int> findAnagrams(string s, string p) {
-        vector<int> ans ; 
-        vector<int> mp1(26,0) ; 
-        vector<int> mp2(26,0) ;
-       if(p.size() > s.size()) return ans ; 
-       
-       for( int i=0 ; i<p.size() ; i++){
-          mp1[p[i]-'a']++ ; 
-          mp2[s[i]-'a']++ ; 
-       }
-       if(mp1 == mp2) ans.push_back(0) ; 
+// class Solution {
+// public:
+//     vector<int> findAnagrams(string s, string p) {
+//         vector<int> ans ; 
+//         vector<int> mp1(26,0) ; 
+//         vector<int> mp2(26,0) ;
+//        if(p.size() > s.size()) return ans ; 
+
+//        for( int i=0 ; i<p.size() ; i++){
+//           mp1[p[i]-'a']++ ; 
+//           mp2[s[i]-'a']++ ; 
+//        }
+//        if(mp1 == mp2) ans.push_back(0) ; 
       
-      int left=0 , right=p.size() ;
-        while( right<s.size()){
-            mp2[s[right]-'a']++ ;
-            mp2[s[left]-'a']-- ;
-            right++ ; 
-            left++ ; 
-            if( mp1 == mp2){
-                ans.push_back(left) ; 
-            }
-        }
-      return ans ; 
-    }
-};
+//       int left=0 , right=p.size() ;
+//         while( right<s.size()){
+//             mp2[s[right]-'a']++ ;
+//             mp2[s[left]-'a']-- ;
+//             right++ ; 
+//             left++ ; 
+//             if( mp1 == mp2){
+//                 ans.push_back(left) ; 
+//             }
+//         }
+//       return ans ; 
+//     }
+// };
 
 
 // class Solution {
@@ -55,29 +55,29 @@ public:
 // };
 
 
-// class Solution {
-// public:
-//     vector<int> findAnagrams(string s, string p) {
-//         vector<int> ans ; 
-//         vector<int> mp1(26,0) ; 
-//         vector<int> mp2(26,0) ;
-
-//        for( int i=0 ; i<p.size() ; i++){
-//           mp1[p[i]-'a']++ ; 
-//           mp2[s[i]-'a']++ ; 
-//        }
-//        if(mp1 == mp2) ans.push_back(0) ; 
+class Solution {
+public:
+    vector<int> findAnagrams(string s, string p) {
+        vector<int> ans ; 
+        vector<int> mp1(26,0) ; 
+        vector<int> mp2(26,0) ;
+  if(p.size() > s.size()) return ans ; 
+       for( int i=0 ; i<p.size() ; i++){
+          mp1[p[i]-'a']++ ; 
+          mp2[s[i]-'a']++ ; 
+       }
+       if(mp1 == mp2) ans.push_back(0) ; 
     
-//        for( int i=p.size() ; i<s.size() ; i++){
-//             mp2[s[i]-'a']++ ;
-//             mp2[s[i-p.size()]-'a']-- ; 
-//             if( mp1 == mp2){
-//                 ans.push_back(i-p.size()+1) ; 
-//             }
-//         }
-//       return ans ; 
-//     }
-// };
+       for( int i=p.size() ; i<s.size() ; i++){
+            mp2[s[i]-'a']++ ;
+            mp2[s[i-p.size()]-'a']-- ; 
+            if( mp1 == mp2){
+                ans.push_back(i-p.size()+1) ; 
+            }
+        }
+      return ans ; 
+    }
+};
 
 
 // class Solution {
